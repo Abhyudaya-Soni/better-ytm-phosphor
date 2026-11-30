@@ -1,0 +1,11 @@
+{
+  "id": "phosphor-terminal",
+  "title": "Phosphor",
+  "description": "A green-screen terminal crossed with an arcade cabinet: glowing CRT lyrics, scanlines and green-tinted album art.",
+  "creators": ["Abhyudaya-Soni"],
+  "minVersion": "3.0.0",
+  "hasShaders": false,
+  "version": "1.0.0",
+  "tags": ["dark", "retro", "terminal", "arcade"],
+  "images": ["1.png"]
+}

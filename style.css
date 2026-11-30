@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+
+/*
+ * Phosphor: a green-screen terminal crossed with an arcade cabinet.
+ *
+ * blyrics-letter-wave = false;
+ * blyrics-target-scroll-pos-ratio = 0.4;
+ */
+
+/*
+ * Palette. For amber, swap in:
+ *   --phos: #ffb641;  --phos-dim: #b07a22;  --phos-glow: rgb(255 182 65 / 0.45);
+ *   --phos-art-filter: grayscale(1) sepia(1) saturate(2.2) contrast(1.15);
+ */
+:root {
+  --phos: #7dffa6;
+  --phos-dim: #3fa864;
+  --phos-glow: rgb(125 255 166 / 0.45);
+  --phos-art-filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(2.6) contrast(1.15);
+  --phos-bg: #030603;
+  --phos-raised: #071207;
+  --phos-scanlines: 0.35;
+
+  --phos-font: 'VT323', ui-monospace, monospace;
+  --phos-pixel: 'Press Start 2P', ui-monospace, monospace;
+}
+
+/* ---------- YouTube Music colours ---------- */
+html:root, ytmusic-app {
+  --ytmusic-background: var(--phos-bg);
+  --ytmusic-general-background-a: var(--phos-raised);
+  --ytmusic-general-background-c: var(--phos-bg);
+  --ytmusic-brand-background-solid: var(--phos-raised);
+  --ytmusic-player-bar-background: var(--phos-bg);
+  --ytmusic-search-background: var(--phos-bg);
+  --ytmusic-text-primary: var(--phos);
+  --ytmusic-text-secondary: var(--phos-dim);
+  --ytmusic-text-disabled: var(--phos-dim);
+  --ytmusic-brand-link-text: var(--phos);
+  --ytmusic-overlay-text-primary: var(--phos);
+  --ytmusic-overlay-text-secondary: var(--phos-dim);
+  --iron-icon-fill-color: var(--phos);
+}
+
+body, ytmusic-app {
+  background: var(--phos-bg) !important;
+}
+
+/* VT323 has a small x-height; font-size-adjust scales it up without compounding */
+ytmusic-app-layout, ytmusic-app-layout * {
+  font-family: var(--phos-font) !important;
+  font-size-adjust: 0.62;
+}
+ytmusic-app-layout yt-icon {
+  color: var(--phos) !important;
+  fill: var(--phos) !important;
+}
+
+/* scanlines over the whole app; pointer-events off so clicks pass through */
+ytmusic-app::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    rgb(0 0 0 / var(--phos-scanlines)) 2px 3px,
+    transparent 3px 4px
+  );
+}
+
+/* every image and video in the app goes monochrome phosphor */
+ytmusic-app-layout img,
+ytmusic-player video {
+  filter: var(--phos-art-filter);
+}
+
+/* ---------- Nav bar ---------- */
+#nav-bar-background.ytmusic-app-layout {
+  background: var(--phos-bg) !important;
+  opacity: 1 !important;
+  border-bottom: 2px solid var(--phos-dim);
+}
+#nav-bar-divider { display: none; }
+
+ytmusic-search-box .search-box {
+  background: var(--phos-bg) !important;
+  border: 2px solid var(--phos) !important;
+  border-radius: 0 !important;
+}
+ytmusic-search-box input {
+  color: var(--phos) !important;
+  caret-color: var(--phos);
+  text-transform: uppercase;
+}
+
+/* ---------- Sidebar as a stage select ---------- */
+#guide-wrapper, #mini-guide, ytmusic-guide-renderer, #mini-guide-background {
+  background: var(--phos-bg) !important;
+}
+#guide-wrapper.ytmusic-app, #mini-guide.ytmusic-app {
+  border-right: 2px solid var(--phos-dim) !important;
+}
+ytmusic-guide-entry-renderer tp-yt-paper-item {
+  border-radius: 0 !important;
+  text-transform: uppercase;
+}
+ytmusic-guide-entry-renderer:hover tp-yt-paper-item {
+  background: var(--phos-raised) !important;
+}
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item {
+  background: var(--phos) !important;
+  --ytmusic-text-primary: var(--phos-bg);
+}
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item yt-icon,
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item * {
+  color: var(--phos-bg) !important;
+  fill: var(--phos-bg) !important;
+}
+
+/* buttons and chips: square, outlined */
+ytmusic-chip-cloud-chip-renderer a,
+.ytSpecButtonShapeNextHost,
+yt-button-shape button {
+  border-radius: 0 !important;
+}
+
+/* ---------- Player page ---------- */
+ytmusic-player-page::before {
+  background: var(--phos-bg) !important;
+  filter: none !important;
+}
+ytmusic-player-page {
+  background: var(--phos-bg) !important;
+}
+
+/* album art in a CRT bezel with a pixel grid on top */
+ytmusic-player-page #song-image {
+  position: relative;
+  border: 2px solid var(--phos);
+  box-shadow: 0 0 28px var(--phos-glow), inset 0 0 0 4px var(--phos-bg);
+}
+ytmusic-player-page #song-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgb(3 6 3 / 0.45) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(0deg, rgb(3 6 3 / 0.45) 0 2px, transparent 2px 8px);
+}
+
+tp-yt-paper-tab.ytmusic-player-page {
+  font-family: var(--phos-pixel) !important;
+  font-size: 10px !important;
+  text-transform: uppercase !important;
+}
+tp-yt-paper-tab.ytmusic-player-page * {
+  font-family: var(--phos-pixel) !important;
+}
+/* the pixel font needs no x-height boost */
+tp-yt-paper-tab.ytmusic-player-page,
+tp-yt-paper-tab.ytmusic-player-page *,
+ytmusic-player-bar .time-info {
+  font-size-adjust: none !important;
+}
+tp-yt-paper-tabs.ytmusic-player-page {
+  border-bottom: 2px solid var(--phos-dim);
+}
+.selection-bar.tp-yt-paper-tabs {
+  border-bottom: 4px solid var(--phos) !important;
+}
+
+/* ---------- Player bar as an arcade HUD ---------- */
+#player-bar-background { display: none; }
+ytmusic-player-bar {
+  background: var(--phos-bg) !important;
+  border-top: 2px solid var(--phos);
+  --paper-slider-active-color: var(--phos);
+  --paper-slider-knob-color: var(--phos);
+  --paper-slider-container-color: var(--phos-raised);
+  --paper-slider-secondary-color: var(--phos-dim);
+  --paper-slider-height: 6px;
+}
+ytmusic-player-bar .time-info {
+  font-family: var(--phos-pixel) !important;
+  font-size: 10px !important;
+  color: var(--phos) !important;
+}
+.image.ytmusic-player-bar, .thumbnail-image-wrapper.ytmusic-player-bar {
+  border-radius: 0;
+  outline: 2px solid var(--phos-dim);
+}
+
+/* ---------- Lyrics ---------- */
+:root {
+  --blyrics-font-size: 3.4rem;
+  --blyrics-font-weight: 400;
+  --blyrics-line-height: 1.05;
+  --blyrics-padding: 0.5rem;
+  --blyrics-scale: 0.82;
+  --blyrics-active-scale: 1;
+  --blyrics-translated-font-size: 1.8rem;
+  --blyrics-translated-font-weight: 400;
+
+  --blyrics-lyric-active-color: var(--phos);
+  --blyrics-lyric-inactive-color: rgb(from var(--phos-dim) r g b / 0.55);
+  --blyrics-glow-color: var(--phos-glow);
+  --blyrics-highlight-glow-radius-from: 1rem;
+
+  /* no wobble: CRT text doesn't bend */
+  --blyrics-animate-word-wobble: 0;
+  --blyrics-scale-transition-duration: 0.08s;
+
+  --blyrics-footer-bg-color: var(--phos-bg);
+  --blyrics-footer-border-color: var(--phos-dim);
+  --blyrics-footer-text-color: var(--phos-dim);
+  --blyrics-footer-link-color: var(--phos);
+  --blyrics-footer-font-family: var(--phos-pixel);
+  --blyrics-footer-font-size: 10px;
+}
+
+.blyrics-container {
+  --blyrics-line-opacity-after: 1 0.6 0.4 0.25;
+  --blyrics-line-opacity-before: 1 0.45 0.25;
+  --blyrics-line-hover-color: var(--phos);
+  --blyrics-instrumental-icon: "▮▮▮";
+  --blyrics-instrumental-pulse-opacity: 0.4;
+  --blyrics-instrumental-pulse-duration: 1s;
+  --blyrics-no-lyrics-text: "NO LYRICS. INSERT COIN";
+}
+
+.blyrics--line,
+.blyrics--translated,
+.blyrics--romanized {
+  --blyrics-font-family: var(--phos-font), var(--noto-sans-universal), monospace;
+}
+
+.blyrics--line {
+  text-transform: uppercase;
+  text-align: left;
+  letter-spacing: 0.02em;
+  --blyrics-text-shadow: 0 0 0.35rem rgb(from var(--phos-dim) r g b / 0.5);
+  --blyrics-active-text-shadow: 0 0 0.25rem var(--phos), 0 0 1.4rem var(--phos-glow);
+}
+
+.blyrics--translated,
+.blyrics--romanized {
+  color: var(--phos-dim);
+  --blyrics-translated-active-color: var(--phos);
+  --blyrics-romanized-bg-color: transparent;
+}
+
+.blyrics-credits {
+  color: var(--phos-dim);
+}
