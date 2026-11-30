@@ -142,13 +142,16 @@ ytmusic-player-page {
   background: var(--phos-bg) !important;
 }
 
-/* album art in a CRT bezel with a pixel grid on top */
-ytmusic-player-page #song-image {
-  position: relative;
+/*
+ * album art in a CRT bezel with a pixel grid on top. YouTube sizes the art on
+ * #thumbnail against #player; #song-image itself is 0px wide.
+ */
+ytmusic-player-page #song-image #thumbnail {
   border: 2px solid var(--phos);
-  box-shadow: 0 0 28px var(--phos-glow), inset 0 0 0 4px var(--phos-bg);
+  box-shadow: 0 0 28px var(--phos-glow);
+  box-sizing: border-box;
 }
-ytmusic-player-page #song-image::after {
+ytmusic-player-page #song-image #thumbnail::after {
   content: "";
   position: absolute;
   inset: 0;
