@@ -120,6 +120,12 @@ ytmusic-guide-entry-renderer[active] tp-yt-paper-item * {
   fill: var(--phos-bg) !important;
 }
 
+#guide-wrapper .ytSpecButtonShapeNextTonal {
+  background: transparent !important;
+  border: 2px solid var(--phos-dim) !important;
+  color: var(--phos) !important;
+}
+
 /* buttons and chips: square, outlined */
 ytmusic-chip-cloud-chip-renderer a,
 .ytSpecButtonShapeNextHost,
@@ -175,7 +181,9 @@ tp-yt-paper-tabs.ytmusic-player-page {
 
 /* ---------- Player bar as an arcade HUD ---------- */
 #player-bar-background { display: none; }
-ytmusic-player-bar {
+/* Better Lyrics clears the bar on the player page with #layout[player-ui-state] */
+ytmusic-player-bar,
+#layout[player-ui-state] ytmusic-player-bar {
   background: var(--phos-bg) !important;
   border-top: 2px solid var(--phos);
   --paper-slider-active-color: var(--phos);
@@ -192,6 +200,41 @@ ytmusic-player-bar .time-info {
 .image.ytmusic-player-bar, .thumbnail-image-wrapper.ytmusic-player-bar {
   border-radius: 0;
   outline: 2px solid var(--phos-dim);
+}
+
+/* ---------- Better Lyrics Shaders ----------
+ * The album art gradient becomes the CRT's glow. A colour-blend layer turns it
+ * monochrome phosphor and a dark layer keeps the lyrics side readable. The
+ * theme leaves Shaders' own opacity alone because Shaders fades it.
+ */
+#better-lyrics-kawarp-backdrop-player {
+  background-color: var(--phos-bg) !important;
+}
+#better-lyrics-kawarp-player::before,
+#better-lyrics-kawarp-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#better-lyrics-kawarp-player::before {
+  background: var(--phos);
+  mix-blend-mode: color;
+}
+#better-lyrics-kawarp-player::after {
+  background: linear-gradient(90deg, rgb(3 6 3 / 0.3), rgb(3 6 3 / 0.65) 75%);
+}
+ytmusic-player-page:has(> #better-lyrics-kawarp-player) {
+  background: transparent !important;
+}
+ytmusic-player-page:has(> #better-lyrics-kawarp-player)::before {
+  display: none;
+}
+#layout[player-ui-state="PLAYER_PAGE_OPEN"] :is(#guide-wrapper, #nav-bar-background.ytmusic-app-layout) {
+  background: rgb(3 6 3 / 0.78) !important;
+}
+#layout[player-ui-state="PLAYER_PAGE_OPEN"] :is(ytmusic-guide-renderer, #mini-guide, #mini-guide-background) {
+  background: transparent !important;
 }
 
 /* ---------- Lyrics ---------- */
@@ -244,6 +287,32 @@ ytmusic-player-bar .time-info {
   letter-spacing: 0.02em;
   --blyrics-text-shadow: 0 0 0.35rem rgb(from var(--phos-dim) r g b / 0.5);
   --blyrics-active-text-shadow: 0 0 0.25rem var(--phos), 0 0 1.4rem var(--phos-glow);
+}
+
+/* the line being sung gets a prompt and a blinking block cursor */
+.blyrics-container > .blyrics--line {
+  position: relative;
+  padding-left: 0.9em !important;
+}
+.blyrics--active:not(.blyrics--instrumental)::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  top: var(--blyrics-padding);
+  color: var(--phos);
+  text-shadow: 0 0 0.25rem var(--phos), 0 0 1rem var(--phos-glow);
+}
+.blyrics--active:not(.blyrics--instrumental) .blyrics-bidi-run:not(.blyrics-highlight-run)::after {
+  content: "\2588";
+  margin-left: 0.15em;
+  color: var(--phos);
+  animation: phos-blink 1s steps(1) infinite;
+}
+@keyframes phos-blink {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blyrics--active .blyrics-bidi-run::after { animation: none; }
 }
 
 .blyrics--translated,
