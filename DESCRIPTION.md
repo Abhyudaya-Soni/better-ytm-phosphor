@@ -11,3 +11,7 @@ A green-screen terminal crossed with an arcade cabinet.
 ## Amber mode
 
 The top of the theme has the amber values in a comment. Swap them into `--phos`, `--phos-dim`, `--phos-glow` and `--phos-art-filter`. `--phos-scanlines` sets scanline strength from 0 to 1.
+
+## With Better Lyrics Shaders
+
+The album art gradient is turned monochrome phosphor, so it reads as the screen's glow under the scanlines. Download the shader config from this theme's store page and import it in the Shaders popup for sharper shapes and a stronger pulse on the beat.
