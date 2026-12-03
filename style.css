@@ -204,6 +204,19 @@ ytmusic-player-bar .time-info {
   border-radius: 0;
   outline: 2px solid var(--phos-dim);
 }
+/* every element in the bar glows green, whatever layout YouTube ships */
+ytmusic-player-bar * {
+  color: var(--phos) !important;
+}
+ytmusic-player-bar :is(.byline, .subtitle),
+ytmusic-player-bar :is(.byline, .subtitle) * {
+  color: var(--phos-dim) !important;
+}
+#progress-bar.ytmusic-player-bar {
+  --paper-slider-active-color: var(--phos) !important;
+  --paper-slider-knob-color: var(--phos) !important;
+  --paper-slider-knob-start-color: var(--phos) !important;
+}
 
 /* ---------- Better Lyrics Shaders ----------
  * The album art gradient becomes the CRT's glow. A colour-blend layer turns it
